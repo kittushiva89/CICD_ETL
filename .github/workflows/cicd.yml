@@ -48,7 +48,7 @@ jobs:
         uses: databricks/setup-cli@main
 
       - name: Deploy bundle
-        working-directory: Ecommerce_etl
+        working-directory: ETL_BUNDLE
         env:
           DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
           DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
