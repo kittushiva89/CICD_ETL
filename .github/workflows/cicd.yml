@@ -26,7 +26,7 @@ jobs:
         uses: databricks/setup-cli@main
 
       - name: Validate bundle
-        working-directory: Ecommerce_etl
+        working-directory: CICD_ETL
         env:
           DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
           DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN}}
