@@ -42,7 +42,7 @@ def gold_customer_analytics():
     .write \
     .format("delta") \
     .mode("overwrite") \
-    .option("overwriteSchema", "true")\
+    .option("mergeSchema", "true")\
     .saveAsTable("ecommerce.gold.customer_analytics")
 
     return customer_analytics
