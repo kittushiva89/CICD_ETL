@@ -31,7 +31,7 @@ def gold_payment_analytics():
     .write \
     .format("delta") \
     .mode("overwrite") \
-    .option("overwriteSchema", "true")\
+    .option("mergeSchema", "true")\
     .saveAsTable("ecommerce.gold.payment_analytics")
 
     return payment_analytics

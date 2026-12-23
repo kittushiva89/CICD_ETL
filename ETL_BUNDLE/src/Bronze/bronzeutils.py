@@ -11,6 +11,8 @@ def load_bronze(
         spark.read
         .option("header", True)
         .option("inferSchema", True)
+        .option("mergeSchema", "true")
+        
         .csv(source_path)
     )
 

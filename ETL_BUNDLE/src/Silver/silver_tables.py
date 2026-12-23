@@ -1,7 +1,5 @@
-
 import sys 
 PROJECT_ROOT = "/Workspace/Users/shivaskrishna.jali@tcs.com"
-
 sys.path.append(PROJECT_ROOT)
 
 from Configuration.schema_config import column_types
@@ -11,9 +9,6 @@ from Silver.dq_validator import validate
 from Silver.deduplication import remove_duplicates
 from Silver.product_category_join import product_category_join
 from Silver.trimming import clean_string_columns
-
-
-
 
 BRONZE_TABLES = {
     "customers": "customers",
@@ -25,37 +20,26 @@ BRONZE_TABLES = {
     "order_items": "order_items",
 }
 
-
 def run_silver(spark):
-
     for table_name, rules in DQ_RULES.items():
-
         bronze_table = BRONZE_TABLES[table_name]
-
         df = spark.read.table(
             f"ecommerce.bronze.{bronze_table}"
         )
-
-      
         df = df.withColumnRenamed(
             "ingestion_timestamp",
             "_ingestion_timestamp"
         )
-        df=clean_string_columns(df)
-
-      
+        df = clean_string_columns(df)
         df = cast_columns(
             df,
             table_name,
             column_types
         )
-
-      
         valid_df, invalid_df = validate(
             df,
             rules
         )
-
         valid_df = remove_duplicates(
             valid_df,
             rules["pk"],
@@ -66,22 +50,13 @@ def run_silver(spark):
                 spark,
                 valid_df
             )
-
-        # Silver
         valid_df.write \
             .format("delta")\
             .mode("overwrite") \
+            .option("mergeSchema", "true") \
             .saveAsTable(f"ecommerce.silver.{table_name}")
-            
-              
-            
-
-        # Quarantine
         invalid_df.write \
             .format("delta")\
             .mode("overwrite") \
+            .option("mergeSchema", "true")\
             .saveAsTable(f"ecommerce.quarinte.{table_name}")
-
-            
-               
-            
