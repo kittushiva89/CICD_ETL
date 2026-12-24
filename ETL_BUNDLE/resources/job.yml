@@ -20,7 +20,7 @@ resources:
         - task_key: bronze_ingestion
 
           notebook_task:
-            notebook_path: "../src/ Notebook/bronze_noteboook.ipynb"
+            notebook_path: "../src/Notebook/bronze_noteboook.ipynb"
 
           # Retry configuration
           max_retries: 3
@@ -45,7 +45,7 @@ resources:
         - task_key: silver_transformation
 
           notebook_task:
-            notebook_path: "../src/ Notebook/SilverNotebook.ipynb"
+            notebook_path: "../src/Notebook/SilverNotebook.ipynb"
 
 
           # Retry configuration
@@ -66,7 +66,7 @@ resources:
         - task_key: gold_analytics
 
           notebook_task:
-            notebook_path: "../src/ Notebook/GoldNotebook.ipynb"
+            notebook_path: "../src/Notebook/GoldNotebook.ipynb"
 
 
           # Retry configuration
